@@ -11,20 +11,22 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="rm.css?v=12">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="app">
 
   <header>
-    <div class="header-left">
       <img src="logo.png" alt="RM Nieruchomości" class="header-logo">
       <div class="subtitle">Kredyty</div>
-    </div>
-    <div class="header-right">
-      <span class="wersja" data-wersja title="Wersja aplikacji"></span>
+      <nav class="tabs" id="tabs" hidden>
+    <button data-tab="klienci" class="on">🤝 Klienci <span class="tab-ile" id="tab-ile"></span></button>
+    <button data-tab="zakonczone">✅ Zakończone</button>
+    <button data-tab="kampanie">📣 Kampanie</button>
+  </nav>
+    <span class="wersja" data-wersja title="Wersja aplikacji"></span>
       <button class="icon-btn small-txt" id="btn-wyloguj" hidden>Wyloguj</button>
-    </div>
   </header>
 
   <div class="banner" id="banner" hidden></div>
@@ -43,38 +45,45 @@
     </div>
   </section>
 
-  <nav class="tabs" id="tabs" hidden>
-    <button data-tab="klienci" class="on">🤝 Klienci <span class="tab-ile" id="tab-ile"></span></button>
-    <button data-tab="zakonczone">✅ Zakończone</button>
-    <button data-tab="kampanie">📣 Kampanie</button>
-  </nav>
 
   <!-- KLIENCI DLA NATALII OD RM -->
   <section class="screen" id="ekran-klienci" hidden>
+    <div class="panel-z">
     <div class="chips doradcy" id="doradcy"></div>
     <div id="klienci-kafle"></div>
     <div class="grid2 raporty" id="btn-raport"></div>
     <input type="search" id="szukaj" class="szukaj" placeholder="Szukaj w toku: klient, nieruchomość" autocomplete="off">
     <div class="chips" id="klienci-filtry"></div>
-    <div id="klienci-lista"></div>
+    </div>
+    <div class="tresc">
+    <div id="klienci-lista" class="lista-siatka"></div>
     <button class="fab" id="fab-klient" aria-label="Nowy klient">＋</button>
+    </div>
   </section>
 
   <!-- ZAKOŃCZONE: podział na miesiące -->
   <section class="screen" id="ekran-zakonczone" hidden>
+    <div class="panel-z">
     <div class="chips doradcy" id="doradcy-z"></div>
     <div class="chips" id="lata-z"></div>
     <div id="zak-kafle"></div>
+    </div>
+    <div class="tresc">
     <div class="card" id="zak-tabela"></div>
-    <div id="zak-lista"></div>
+    <div id="zak-lista" class="lista-siatka"></div>
+    </div>
   </section>
 
   <!-- KAMPANIE REKLAMOWE NA KREDYT -->
   <section class="screen" id="ekran-kampanie" hidden>
+    <div class="panel-z">
     <div class="info">Gdzie reklamujemy kredyty: miejsce, zdjęcie reklamy, termin, budżet i ile przyszło zapytań.</div>
     <div class="chips" id="kampanie-filtry"></div>
-    <div id="kampanie-lista"></div>
+    </div>
+    <div class="tresc">
+    <div id="kampanie-lista" class="lista-siatka"></div>
     <button class="fab" id="fab-kampania" aria-label="Nowa kampania">＋</button>
+    </div>
   </section>
 
   <!-- KARTA (wysuwana od dołu) -->
@@ -98,6 +107,7 @@
 
 <script src="config.js?v=2"></script>
 <script src="vendor/supabase.js"></script>
-<script src="app.js?v=11"></script>
+<script src="ikony.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

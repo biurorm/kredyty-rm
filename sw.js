@@ -1,7 +1,7 @@
 // Service Worker, działanie offline
 // Strategia: najpierw sieć (nowa wersja wchodzi od razu), bez zasięgu z pamięci.
-const CACHE = 'kredyty-rm-v11';
-const FILES = ['./', './index.html', './style.css', './app.js', './config.js', './manifest.json', './logo.png',
+const CACHE = 'kredyty-rm-v12';
+const FILES = ['./', './index.html', './style.css', './rm.css', './ikony.js', './font/clash600.woff2', './font/inter.woff2', './font/inter-ext.woff2', './app.js', './config.js', './manifest.json', './logo.png',
   './vendor/supabase.js', 
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
