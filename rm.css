@@ -16,7 +16,7 @@ p{margin:0 0 10px}
 .pusto{text-align:center;color:var(--muted);padding:36px 20px;background:var(--brand-soft);border-radius:22px}
 
 header{position:sticky;top:0;z-index:20;height:calc(60px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0 var(--bok);background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px}
-.header-logo{height:26px;width:auto}.subtitle{flex:1;font-weight:500;font-size:15px;opacity:.85;white-space:nowrap}
+.header-logo{height:26px;width:auto}.subtitle{flex:1;font-weight:500;font-size:15px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wersja{font-size:13px;opacity:.8;white-space:nowrap}
 .icon-btn{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;flex:none;padding:0;font-size:17px}
 .icon-btn.small-txt{width:auto;border-radius:99px;padding:0 10px;font-size:14px}header .icon-btn:hover{background:var(--brand-light)}
@@ -82,13 +82,18 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:22px;heig
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* klocki powtarzające się w aplikacjach („body” na początku, żeby wygrać ze style.css aplikacji) */
-body .kafel,body .filtr{text-align:left;padding:12px 14px;border-radius:18px;line-height:1.25}body .kafel b,body .filtr b{font:600 24px/1.2 var(--tyt);overflow-wrap:anywhere}body .kafel span,body .filtr span{font-size:14px;line-height:1.25;display:block}
-.panel-z .kafel,.panel-z .filtr{border-color:transparent}.panel-z .filtr.on{border-color:var(--brand)}
+body .kafel,.filtry .filtr{text-align:left;padding:12px 14px;border-radius:18px;line-height:1.25}body .kafel b,.filtry .filtr b{font:600 24px/1.2 var(--tyt);overflow-wrap:anywhere}body .kafel span,.filtry .filtr span{font-size:14px;line-height:1.25;display:block}
+.panel-z .kafel,.panel-z .filtry .filtr{border-color:transparent}.panel-z .filtry .filtr.on{border-color:var(--brand)}
 body .kafel b{color:var(--text)}body .kafel-zle b{color:var(--late)}body .kafel-dawno b{color:var(--out)}
 body .btn+.btn,.arkusz .btn{margin-top:8px}body .row-between .btn,body .grid2 .btn{margin-top:0}
+.filtr:has(>.chip){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0}
 .tresc>.kafle,.lista-siatka{gap:10px}
 @media(max-width:999px){body .pasek-dol{bottom:calc(68px + env(safe-area-inset-bottom,0px));background:#fff}
   .panel-z .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--bok)*-1);padding:2px var(--bok)}.panel-z .chips>*{flex:none}.panel-z .chips-sep{display:none}}
-@media(max-width:480px){body .kafel,body .filtr{padding:9px 7px}body .filtr b{font-size:21px}body .filtr span,body .kafel span{font-size:12.5px;letter-spacing:-.01em}}
+@media(max-width:480px){body .kafel,.filtry .filtr{padding:9px 7px}.filtry .filtr b{font-size:21px}.filtry .filtr span,body .kafel span{font-size:12.5px;letter-spacing:-.01em}}
 @media(min-width:1000px){.panel-z .kafel{padding:12px 10px}.panel-z .kafel span{font-size:13px}.panel-z .kafle4,.panel-z .kafle-4,.panel-z .filtry{grid-template-columns:1fr 1fr}.lista-siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));align-items:start}.lista-siatka>*{margin:0!important}.lista-siatka>:is(.sekcja-tytul,.pusto,p,.chips,.btn,.info,details,h2){grid-column:1/-1}}
 input[type=file]{max-width:100%;font-size:15px}
+.panel-z .card,.panel-z .info{border-color:transparent}
+@media(max-width:380px){.tabs button{font-size:12.5px;letter-spacing:-.03em}}
+.tlo{background:color-mix(in srgb,var(--ciemna) 62%,transparent)}
+.panel-z .filtr{margin:12px 0 0}
